@@ -45,6 +45,10 @@ body{
    message card
    ========================================= */
 
+.message p {
+    line-height: 2;
+}
+
 .family-name{
     display:flex;
     justify-content:center;
