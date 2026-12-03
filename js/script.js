@@ -104,18 +104,31 @@ function getServerNow() {
 
 function updateCountdown() {
 
-    const diff = weddingDate.getTime() - getServerNow();
+    const now = getServerNow();
+
+    // 결혼식 날짜와 현재 날짜를 각각 자정 기준으로 변환
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+
+    const weddingDay = new Date(weddingDate);
+    weddingDay.setHours(0, 0, 0, 0);
+
+    // 날짜만 별도로 계산
+    const days = Math.round(
+        (weddingDay.getTime() - today.getTime()) /
+        (1000 * 60 * 60 * 24)
+    );
+
+    // 실제 남은 시간 계산
+    const diff = weddingDate.getTime() - now;
 
     if (diff <= 0) {
 
         document.getElementById("countdown").innerHTML =
-            "저희 결혼했습니다! 축해해주셔서 감사합니다 :)";
+            "저희 결혼했습니다! 축하해주셔서 감사합니다 :)";
 
         return;
     }
-
-    const days =
-        Math.floor(diff / (1000 * 60 * 60 * 24));
 
     const hours =
         Math.floor(diff / (1000 * 60 * 60)) % 24;
@@ -126,8 +139,7 @@ function updateCountdown() {
     const seconds =
         Math.floor(diff / 1000) % 60;
 
-    document.getElementById("days").textContent =
-        days;
+    document.getElementById("days").textContent = days;
 
     document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
