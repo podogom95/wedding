@@ -115,9 +115,13 @@ function updateCountdown() {
 
     // 날짜만 별도로 계산
     const days = Math.round(
-        (weddingDay.getTime() - today.getTime()) /
-        (1000 * 60 * 60 * 24)
-    );
+    (weddingDay.getTime() - today.getTime()) /
+    (1000 * 60 * 60 * 24)
+);
+
+    const countdownText = days === 0
+    ? "D-DAY"
+    : `D-${days}`;
 
     // 실제 남은 시간 계산
     const diff = weddingDate.getTime() - now;
