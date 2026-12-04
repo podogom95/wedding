@@ -113,27 +113,33 @@ function updateCountdown() {
     const weddingDay = new Date(weddingDate);
     weddingDay.setHours(0, 0, 0, 0);
 
-    // 날짜만 별도로 계산
+    // 날짜 차이 계산
     const days = Math.round(
-    (weddingDay.getTime() - today.getTime()) /
-    (1000 * 60 * 60 * 24)
-);
-
-if (days === 0) {
-    document.getElementById("countdown").innerHTML = "D-DAY";
-} else {
-    document.getElementById("countdown").innerHTML = `D-${days}`;
-}
+        (weddingDay.getTime() - today.getTime()) /
+        (1000 * 60 * 60 * 24)
+    );
 
     // 실제 남은 시간 계산
     const diff = weddingDate.getTime() - now;
 
+    // 결혼식 종료 시점
     if (diff <= 0) {
 
         document.getElementById("countdown").innerHTML =
             "저희 결혼했습니다! 축하해주셔서 감사합니다 :)";
 
         return;
+    }
+
+    // 결혼식 당일
+    if (days === 0) {
+
+        document.getElementById("countdown").innerHTML = "D-DAY";
+
+    } else {
+
+        document.getElementById("countdown").innerHTML = `D-${days}`;
+
     }
 
     const hours =
