@@ -132,15 +132,6 @@ function updateCountdown() {
     }
 
     // 결혼식 당일
-    if (days === 0) {
-
-        document.getElementById("countdown").innerHTML = "D-DAY";
-
-    } else {
-
-        document.getElementById("countdown").innerHTML = `D-${days}`;
-
-    }
 
     const hours =
         Math.floor(diff / (1000 * 60 * 60)) % 24;
@@ -151,7 +142,8 @@ function updateCountdown() {
     const seconds =
         Math.floor(diff / 1000) % 60;
 
-    document.getElementById("days").textContent = days;
+    document.getElementById("days").textContent =
+    days === 0 ? "DAY" : days;
 
     document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
