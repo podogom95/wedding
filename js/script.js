@@ -130,8 +130,6 @@ function updateCountdown() {
         (1000 * 60 * 60 * 24)
     );
 
-    // 실제 남은 시간 계산
-    const diff = weddingDate.getTime() - now;
 
     // 결혼식 당일
 
