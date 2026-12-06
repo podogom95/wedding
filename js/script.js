@@ -111,7 +111,7 @@ function updateCountdown() {
     // 결혼식 종료
     if (diff <= 0) {
         countdown.innerHTML =
-            '<div class="countdown-dday">저희 결혼했습니다!<br><br>축하해주셔서 감사합니다 :)</div>';
+            '<div class="countdown-dday">저희 결혼했습니다 :)</div>';
         return;
     }
 
