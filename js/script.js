@@ -101,10 +101,21 @@ function getServerNow() {
 // ==================================================
 // 카운트다운
 // ==================================================
-
 function updateCountdown() {
 
     const now = getServerNow();
+    const diff = weddingDate.getTime() - now;
+
+    const countdown = document.querySelector(".countdown");
+
+    // 결혼식 종료
+    if (diff <= 0) {
+        countdown.innerHTML =
+            '<div class="countdown-dday">저희 결혼했습니다!<br>축하해주셔서 감사합니다 :)</div>';
+        return;
+    }
+
+    // 이하 기존 날짜 및 시간 계산 코드
 
     // 결혼식 날짜와 현재 날짜를 각각 자정 기준으로 변환
     const today = new Date(now);
@@ -121,15 +132,6 @@ function updateCountdown() {
 
     // 실제 남은 시간 계산
     const diff = weddingDate.getTime() - now;
-
-    // 결혼식 종료 시점
-    if (diff <= 0) {
-
-        document.getElementById("countdown").innerHTML =
-            "저희 결혼했습니다! 축하해주셔서 감사합니다 :)";
-
-        return;
-    }
 
     // 결혼식 당일
 
